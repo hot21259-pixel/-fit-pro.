@@ -1,0 +1,326 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PRO Фитнес-Трекер</title>
+<style>
+body{font-family:sans-serif;background:#121212;color:#fff;margin:0;padding:12px;display:flex;justify-content:center}
+.box{width:100%;max-width:500px}
+h1{text-align:center;color:#ff3b30;font-size:21px;margin:4px 0 12px}
+h2{font-size:15px;margin:0 0 8px;display:flex;justify-content:space-between;align-items:center}
+.card{background:#1e1e1e;border-radius:12px;padding:13px;margin-bottom:10px}
+button{background:#ff3b30;color:#fff;border:none;border-radius:8px;padding:9px 12px;font-size:13px;font-weight:bold;cursor:pointer;margin:2px}
+.sec{background:#333;color:#ccc}.sm{padding:5px 8px;font-size:12px}
+input,select{background:#2c2c2c;border:1px solid #444;color:#fff;padding:8px;border-radius:8px;font-size:14px;width:100%;box-sizing:border-box;margin-bottom:8px}
+.lbl{font-size:11px;color:#aaa;margin-bottom:2px;display:block}
+.row{display:flex;gap:8px}.col{flex:1}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}
+.tab{flex:1 1 30%;background:#2c2c2c;color:#ccc;padding:7px 4px;font-size:12px}
+.tab.act{background:#ff3b30;color:#fff}
+.ex{background:#262626;border-left:3px solid #ff3b30;padding:8px;border-radius:8px;margin-bottom:7px;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.cat{font-size:11px;color:#ff3b30;font-weight:bold;text-transform:uppercase;margin:8px 0 4px}
+.warn{background:rgba(255,59,48,0.15);border:1px solid #ff3b30;color:#ff8a80;padding:8px;border-radius:8px;font-size:12px;margin-bottom:8px}
+.eq-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:8px}
+.eq-lbl{background:#2c2c2c;padding:6px;border-radius:6px;font-size:12px;display:flex;align-items:center;gap:5px}
+.eq-lbl input{width:auto;margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 8px}
+.tag{background:#ff3b30;padding:4px 8px;border-radius:6px;font-size:11px;cursor:pointer}
+.s-res{max-height:100px;overflow-y:auto;background:#262626;border-radius:6px;margin-bottom:8px}
+.s-it{padding:6px;border-bottom:1px solid #333;font-size:12px;cursor:pointer}
+.c-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px}
+.c-day{background:#2c2c2c;padding:6px 0;text-align:center;border-radius:5px;font-size:11px;cursor:pointer}
+.c-day.done{background:#ff3b30;font-weight:bold}
+.bar{height:8px;background:#333;border-radius:4px;overflow:hidden;margin:6px 0}
+.fill{height:100%;background:#ff3b30}
+.glasses{display:flex;gap:4px;margin:8px 0}
+.glass{flex:1;height:30px;background:#2c2c2c;border-radius:6px;display:flex;align-items:center;justify-content:center;cursor:pointer;border:1px solid #444}
+.glass.on{background:#1e3a5f;border-color:#3b82f6}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal-d{background:#2c2c2c;padding:6px 0;border-radius:5px;font-size:12px;cursor:pointer}
+.cal-d.tr{background:#ff3b30;font-weight:bold}.cal-d.td{border:1px solid #fff}
+.tmr{font-size:32px;font-weight:bold;text-align:center;color:#ff3b30;margin:4px 0}
+.bdg{background:#333;padding:2px 6px;border-radius:5px;font-size:11px;color:#ff3b30}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,0.85);display:flex;align-items:center;justify-content:center;padding:15px;z-index:99}
+.mbox{background:#1e1e1e;border:1px solid #ff3b30;border-radius:12px;padding:14px;max-width:320px;width:100%;text-align:center}
+.stage{background:#121212;border-radius:8px;padding:8px;margin:8px 0;height:120px;display:flex;justify-content:center;align-items:center}
+.hid{display:none!important}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>🔥 PRO Фитнес-Трекер</h1>
+<div id="scrForm" class="card">
+<h2>📋 Анкета профиля</h2>
+<div class="row">
+<div class="col"><span class="lbl">Ваш пол:</span><select id="fGen"><option value="male">Мужской пол</option><option value="female">Женский пол</option></select></div>
+<div class="col"><span class="lbl">Цель:</span><select id="fGoal"><option value="bulk">Набор массы</option><option value="cut">Похудение</option></select></div>
+</div>
+<div class="row">
+<div class="col"><span class="lbl">Возраст (от 5 до 80 лет):</span><input type="number" id="fAge" min="5" max="80" step="1" value="5" onchange="if(this.value<5)this.value=5;if(this.value>80)this.value=80;"></div>
+<div class="col"><span class="lbl">Вес (от 14 до 156 кг):</span><input type="number" id="fWgt" min="14" max="156" step="1" value="14" onchange="if(this.value<14)this.value=14;if(this.value>156)this.value=156;"></div>
+</div>
+<div class="row">
+<div class="col"><span class="lbl">Номер телефона:</span><input type="text" id="fPhn" placeholder="89991234567"></div>
+<div class="col"><span class="lbl">Уровень:</span><select id="fLvl"><option value="adv">Опытный / Средний</option><option value="beg">Новичок</option></select></div>
+</div>
+<span class="lbl">Где будут проходить занятия:</span>
+<select id="fPlc" onchange="togEq()"><option value="gym">🏋️ В зале (тренажёры)</option><option value="home">🏠 Дома</option></select>
+<div id="eqBox" class="hid">
+<span class="lbl" style="color:#ff3b30">Оборудование дома:</span>
+<div class="eq-grid">
+<label class="eq-lbl"><input type="checkbox" value="bar" class="eq"> Турник/Брусья</label>
+<label class="eq-lbl"><input type="checkbox" value="db" class="eq"> Гантели/Гиря</label>
+<label class="eq-lbl"><input type="checkbox" value="bnd" class="eq"> Резинки</label>
+<label class="eq-lbl"><input type="checkbox" value="bnc" class="eq"> Скамья/Стул</label>
+</div>
+</div>
+<span class="lbl" style="color:#ff3b30;font-weight:bold">Есть ли у вас травма, болезнь?</span>
+<input type="text" id="injIn" placeholder="Поиск: колено, вальгус, триада, гемартроз..." oninput="findInj()">
+<div id="injRes" class="s-res hid"></div>
+<div id="injTags" class="tags"></div>
+<button type="button" style="width:100%;padding:12px" onclick="saveProf()">Создать программу</button>
+</div>
+<div id="scrApp" class="hid">
+<div class="card" style="padding:8px 12px;display:flex;justify-content:space-between;align-items:center">
+<div id="pSum" style="font-size:12px"></div>
+<button type="button" class="sec sm" onclick="editProf()">Анкета</button>
+</div>
+<div id="medWarn" class="warn hid"></div>
+<div class="tabs">
+<button type="button" class="tab act" onclick="goTab('w',this)">🏋️ План</button>
+<button type="button" class="tab" onclick="goTab('c',this)">🎯 Курсы</button>
+<button type="button" class="tab" onclick="goTab('m',this)">☀️ Зарядка</button>
+<button type="button" class="tab" onclick="goTab('u',this)">🔥 Разминка</button>
+<button type="button" class="tab" onclick="goTab('t',this)">📊 Вода/Вес</button>
+<button type="button" class="tab" onclick="goTab('r',this)">⏰ Напомнить</button>
+</div>
+<div id="t-w">
+<div class="tabs" id="dTabs"></div>
+<div class="card"><h2 id="dTitle">Тренировка</h2><div id="dWarn" class="warn hid"></div><div id="exList"></div></div>
+<div class="card"><h2>⏱️ Таймер отдыха</h2><div class="tmr" id="tmr">01:30</div><div style="text-align:center"><button type="button" onclick="stTmr(60)">1м</button><button type="button" onclick="stTmr(90)">1.5м</button><button type="button" onclick="stTmr(120)">2м</button><button type="button" class="sec" onclick="spTmr()">Стоп</button></div></div>
+</div>
+<div id="t-c" class="card hid"><h2>🎯 Курсы (20–40 дней)</h2><select id="cSel" onchange="selC()"></select><div id="cDesc" style="font-size:12px;color:#ccc;margin-bottom:6px"></div><div style="font-size:12px;display:flex;justify-content:space-between"><span>Прогресс:</span><b id="cStat" style="color:#ff3b30"></b></div><div class="bar"><div class="fill" id="cBar"></div></div><div class="c-grid" id="cGrid"></div><button type="button" class="sec sm" style="margin-top:8px" onclick="rstC()">Сброс</button></div>
+<div id="t-m" class="card hid"><h2>☀️ Утренняя зарядка (10–15 мин)</h2><div id="mList"></div></div>
+<div id="t-u" class="card hid"><h2>🔥 Разминка (5–7 мин)</h2><div id="uList"></div></div>
+<div id="t-t" class="hid">
+<div class="card"><h2>⚖️ Вес <span class="bdg" id="wBdg"></span></h2><div class="row"><input type="number" id="wIn" min="14" max="156" step="1" placeholder="Кг (14-156)" style="margin:0" onchange="if(this.value<14)this.value=14;if(this.value>156)this.value=156;"><button type="button" onclick="addW()">ОК</button></div><div id="wHist"></div></div>
+<div class="card"><h2>🍎 Калории <span class="bdg" id="calBdg">0 ккал</span></h2><div class="row"><input type="text" id="fdIn" placeholder="Еда" style="margin:0"><input type="number" id="clIn" placeholder="Ккал" style="width:90px;margin:0"></div><div class="row" style="margin-top:6px"><button type="button" onclick="addCal()" style="flex:1">+ Добавить</button><button type="button" class="sec" onclick="rstCal()">Сброс</button></div></div>
+<div class="card"><h2>💧 Вода (8 ст.) <span class="bdg" id="watBdg">0/8</span></h2><div class="glasses" id="watBox"></div><button type="button" class="sec sm" onclick="rstWat()">Сброс</button></div>
+<div class="card"><h2>📅 Календарь <span class="bdg" id="mBdg"></span></h2><div class="cal" id="calBox"></div></div>
+</div>
+<div id="t-r" class="card hid"><h2>⏰ Напоминание</h2><input type="time" id="rIn" value="18:00"><button type="button" style="width:100%" onclick="setRem()">Включить</button><div id="rSt" style="font-size:12px;color:#ff3b30;margin-top:6px"></div></div>
+</div>
+</div>
+<div id="mdl" class="modal hid" onclick="this.classList.add('hid')">
+<div class="mbox" onclick="event.stopPropagation()">
+<b id="mTit" style="color:#ff3b30;font-size:15px"></b><div class="stage" id="mStg"></div><div id="mTip" style="font-size:12px;color:#ddd;margin-bottom:10px"></div>
+<button type="button" style="width:100%" onclick="document.getElementById('mdl').classList.add('hid')">Закрыть</button>
+</div>
+</div>
+<script>
+var INJ=[
+{id:'hem',n:'Гемартроз (отек/кровь в суставе)',b:['kn','ft','ar'],a:'При гемартрозе нагрузки запрещены! Обратитесь к врачу.'},
+{id:'tri',n:'Несчастливая триада колена',b:['kn','im'],a:'Исключены прыжки, осевой вес и глубокие приседы.'},
+{id:'kn',n:'Травма колена / боль в суставе',b:['kn'],a:'Убраны приседы с весом, выпады и разгибания ног.'},
+{id:'ins',n:'Синдром нестабильности сустава',b:['kn','ar','im'],a:'Исключены рывки и нестабильные позы.'},
+{id:'val',n:'Вальгус стоп / коленей',b:['im'],a:'Исключены прыжки; следите за положением коленей.'},
+{id:'flt',n:'Плоскостопие',b:['im'],a:'Исключена ударная нагрузка; используйте стельки.'},
+{id:'ft',n:'Травма стопы / голеностопа',b:['ft','im'],a:'Исключены выпады и подъемы на носки.'},
+{id:'ar',n:'Травма руки (плечо/локоть/кисть)',b:['ar'],a:'Исключены жимы, подтягивания и брусья.'},
+{id:'sp',n:'Грыжа / протрузия / боль в спине',b:['sp'],a:'Исключена становая тяга и осевой вес.'},
+{id:'nk',n:'Травма шеи / остеохондроз',b:['nh'],a:'Борцовские упражнения на шею отключены.'}
+];
+var CRS=[
+{id:'a30',t:'💪 Мощные руки за 30 дней',d:30,s:'Фокус на бицепс, трицепс и предплечья.'},
+{id:'c21',t:'🔥 Жиросжигание за 21 день',d:21,s:'Интенсивный курс на всё тело.'},
+{id:'m40',t:'🏋️ База и масса за 40 дней',d:40,s:'Силовой цикл на крупные мышцы.'},
+{id:'g30',t:'🍑 Ягодицы за 30 дней',d:30,s:'Спецкурс на ягодичные и бедра.'}
+];
+var EX=[
+{d:'legs',c:'Ноги (База и тренажёры)',n:'Приседания без веса / стульчик у стены',p:'all',l:'l',r:'15 раз / 40с',t:['kn'],an:'sq',tip:'Спина прямая, упор на пятки.'},
+{d:'legs',c:'Ноги (База и тренажёры)',n:'Приседания со штангой / Смит / Гакк-тренажёр',p:'gym',l:'h',r:'8-12 раз',t:['kn','sp'],an:'sq',tip:'Опускайтесь до параллели бедра с полом.'},
+{d:'legs',c:'Ноги (База и тренажёры)',n:'Жим ногами в тренажёре',p:'gym',l:'h',r:'10-12 раз',t:['kn'],an:'sq',tip:'Не отрывайте поясницу от спинки.'},
+{d:'legs',c:'Ноги (База и тренажёры)',n:'Гоблет-присед с гантелью',p:'db',l:'h',r:'12 раз',t:['kn'],an:'sq',tip:'Держите гантель у груди.'},
+{d:'legs',c:'Ноги (Выпады и изоляция)',n:'Выпады на месте (без веса)',p:'all',l:'l',r:'12 на ногу',t:['kn','ft'],an:'sq',tip:'Угол в коленях 90 градусов.'},
+{d:'legs',c:'Ноги (Выпады и изоляция)',n:'Болгарские выпады с опорой на скамью/стул',p:'bnc',l:'h',r:'10 на ногу',t:['kn','ft'],an:'sq',tip:'Вес тела на передней пятке.'},
+{d:'legs',c:'Ноги (Выпады и изоляция)',n:'Румынская тяга с гантелями / штангой',p:'db',l:'h',r:'10-12 раз',t:['sp'],an:'sq',tip:'Отводите таз назад с ровной спиной.'},
+{d:'legs',c:'Ноги (Выпады и изоляция)',n:'Разгибания и сгибания ног в тренажёре',p:'gym',l:'h',r:'12-15 раз',t:['kn'],an:'sq',tip:'Плавно без рывков.'},
+{d:'legs',c:'Ноги (Выпады и изоляция)',n:'Зашагивания на скамью / стул',p:'bnc',l:'l',r:'12 на ногу',t:['kn','ft'],an:'sq',tip:'Подъем усилием опорной ноги.'},
+{d:'legs',c:'Ноги (Выпады и изоляция)',n:'Ягодичный мостик и махи ногами лёжа',p:'all',l:'l',r:'15 раз',t:new Array(),an:'pu',tip:'Задержка наверху на 1 сек.'},
+{d:'legs',c:'Ноги (Выпады и изоляция)',n:'Подъёмы на носки (икры) + сисси-присед',p:'all',l:'l',r:'15-20 раз',t:['ft'],an:'sq',tip:'Максимальная амплитуда.'},
+{d:'back',c:'Спина и Грудь',n:'Подтягивания на турнике широким хватом',p:'bar',l:'h',r:'8-12 раз',t:['ar'],an:'pl',tip:'Тянитесь грудью к перекладине.'},
+{d:'back',c:'Спина и Грудь',n:'Австралийские подтягивания (низкий турник)',p:'bar',l:'l',r:'12-15 раз',t:['ar'],an:'pl',tip:'Тело прямое, сводите лопатки.'},
+{d:'back',c:'Спина и Грудь',n:'Тяга верхнего и горизонтального блока / Хаммер',p:'gym',l:'h',r:'10-12 раз',t:['ar'],an:'pl',tip:'Работайте спиной без раскачки.'},
+{d:'back',c:'Спина и Грудь',n:'Тяга гантели одной рукой в наклоне',p:'db',l:'l',r:'12 на руку',t:['ar'],an:'pl',tip:'Локоть идет вдоль корпуса.'},
+{d:'back',c:'Спина и Грудь',n:'Тяга резинки к поясу сидя',p:'bnd',l:'l',r:'15 раз',t:['ar'],an:'pl',tip:'Спина прямая, сводите лопатки.'},
+{d:'back',c:'Спина и Грудь',n:'Гиперэкстензия / Супермен + Кошка-корова',p:'all',l:'l',r:'12-15 раз',t:new Array(),an:'pu',tip:'Плавно без переразгибания поясницы.'},
+{d:'back',c:'Спина и Грудь',n:'Отжимания от пола / жим в тренажёре',p:'all',l:'l',r:'12-15 раз',t:['ar'],an:'pu',tip:'Локти под 45 градусов.'},
+{d:'back',c:'Шея (Оздоровительная и борцовская)',n:'Наклоны/повороты головы + изометрия ладонью',p:'all',l:'l',r:'10-12 раз',t:new Array(),an:'pl',tip:'Максимально плавно, без рывков.'},
+{d:'back',c:'Шея (Оздоровительная и борцовская)',n:'Перекаты на голове и мостик вперёд-назад',p:'all',l:'h',r:'10 раз',t:['nh','sp'],an:'pu',tip:'Вбок запрещено! Разминка 5-7 мин обязательна.'},
+{d:'arms',c:'Руки: Бицепс',n:'Подъём штанги на бицепс / скамья Скотта',p:'gym',l:'h',r:'10-12 раз',t:['ar'],an:'pl',tip:'Локти прижаты к корпусу.'},
+{d:'arms',c:'Руки: Бицепс',n:'Подтягивания обратным узким хватом',p:'bar',l:'h',r:'8-12 раз',t:['ar'],an:'pl',tip:'Ладони к себе, акцент на бицепс.'},
+{d:'arms',c:'Руки: Бицепс',n:'Подъём гантелей на бицепс + Молотки',p:'db',l:'l',r:'12 раз',t:['ar'],an:'pl',tip:'Без раскачки корпуса.'},
+{d:'arms',c:'Руки: Бицепс',n:'Сгибания на бицепс с резинкой / на блоке',p:'bnd',l:'l',r:'15 раз',t:['ar'],an:'pl',tip:'Плавное опускание вниз.'},
+{d:'arms',c:'Руки: Трицепс',n:'Отжимания на брусьях / в Гравитроне',p:'bar',l:'h',r:'10-12 раз',t:['ar'],an:'pu',tip:'Корпус вертикально, локти назад.'},
+{d:'arms',c:'Руки: Трицепс',n:'Разгибания на верхнем блоке с канатом',p:'gym',l:'l',r:'12-15 раз',t:['ar'],an:'pl',tip:'Разводите канат внизу.'},
+{d:'arms',c:'Руки: Трицепс',n:'Французский жим / разгибание из-за головы',p:'db',l:'h',r:'10-12 раз',t:['ar'],an:'pl',tip:'Локти смотрят строго вверх.'},
+{d:'arms',c:'Руки: Трицепс',n:'Обратные отжимания от стула / алмазные',p:'all',l:'l',r:'12 раз',t:['ar'],an:'pu',tip:'Угол 90 градусов в локтях.'},
+{d:'arms',c:'Руки: Плечи и Предплечья',n:'Жим гантелей вверх + махи в стороны',p:'db',l:'l',r:'12 раз',t:['ar'],an:'pl',tip:'Без прогиба в пояснице.'},
+{d:'arms',c:'Руки: Плечи и Предплечья',n:'Вис на перекладине + планка с касанием плеч',p:'all',l:'l',r:'30-45с',t:['ar'],an:'pu',tip:'Укрепляет хват и корпус.'},
+{d:'glutes',c:'Ягодицы (Для девушек)',n:'Хип-траст со штангой / гантелью на скамье',p:'bnc',l:'h',r:'10-12 раз',t:['sp'],an:'pu',tip:'Упор лопатками в скамью.'},
+{d:'glutes',c:'Ягодицы (Для девушек)',n:'Ягодичный мостик на полу (двумя / одной ногой)',p:'all',l:'l',r:'15-20 раз',t:new Array(),an:'pu',tip:'Сжатие ягодиц наверху.'},
+{d:'glutes',c:'Ягодицы (Для девушек)',n:'Отведение бедра в кроссовере / тренажёре',p:'gym',l:'h',r:'15 на ногу',t:new Array(),an:'sq',tip:'Не прогибайте поясницу.'},
+{d:'glutes',c:'Ягодицы (Для девушек)',n:'Ракушка и отведения с фитнес-резинкой',p:'bnd',l:'l',r:'20 на сторону',t:new Array(),an:'pu',tip:'Резинка выше колен.'},
+{d:'glutes',c:'Ягодицы (Для девушек)',n:'Приседания сумо + махи на четвереньках',p:'all',l:'l',r:'15 раз',t:['kn'],an:'sq',tip:'Носки врозь, спина прямая.'}
+];
+var MORN=['1. Потягивания вверх + дыхание (30с)','2. Плавные наклоны и повороты головы (1м)','3. Вращения плечами, локтями, кистями (1.5м)','4. Вращения тазом и наклоны в стороны (1.5м)','5. Вращения коленями и стопами (1м)','6. Кошка-корова (10 раз)','7. Лёгкие приседания (12 раз)','8. Наклоны вперёд с прямой спиной (10 раз)','9. Выпады на месте (по 6 на ногу)','10. Планка 25 сек + растяжка (1м)'];
+var WARM=['1. Ходьба с высоким коленом / кардио (2м)','2. Разминка шеи, плеч, локтей и кистей (1.5м)','3. Наклоны корпуса и вращения тазом (1.5м)','4. 10 приседаний без веса + лёгкий подход (2м)'];
+var st=JSON.parse(localStorage.getItem('fitV12'))||{p:null,w:new Array(),cal:0,wat:0,tr:new Array(),dn:{},day:'legs',rem:'',cid:'a30',cdn:{}};
+var tInj=new Array();
+function sv(){localStorage.setItem('fitV12',JSON.stringify(st))}
+function togEq(){document.getElementById('eqBox').classList.toggle('hid',document.getElementById('fPlc').value!=='home')}
+function findInj(){
+var q=document.getElementById('injIn').value.toLowerCase().trim(),b=document.getElementById('injRes');b.innerHTML='';
+if(!q){b.classList.add('hid');return}
+var f=INJ.filter(function(x){return x.n.toLowerCase().indexOf(q)!==-1});
+if(!f.length){b.classList.add('hid');return}
+b.classList.remove('hid');
+f.forEach(function(x){var d=document.createElement('div');d.className='s-it';d.textContent='+ '+x.n;d.onclick=function(){if(tInj.indexOf(x.id)===-1)tInj.push(x.id);document.getElementById('injIn').value='';b.classList.add('hid');rndInj()};b.appendChild(d)});
+}
+function rndInj(){
+var b=document.getElementById('injTags');b.innerHTML='';
+tInj.forEach(function(id){var x=INJ.find(function(i){return i.id===id});if(!x)return;var t=document.createElement('div');t.className='tag';t.textContent=x.n+' ✕';t.onclick=function(){tInj=tInj.filter(function(k){return k!==id});rndInj()};b.appendChild(t)});
+}
+function saveProf(){
+var age=parseInt(document.getElementById('fAge').value,10)||0;
+var wgt=parseInt(document.getElementById('fWgt').value,10)||0;
+if(age<5||age>80){alert('Укажите возраст от 5 до 80 лет!');return}
+if(wgt<14||wgt>156){alert('Укажите вес от 14 до 156 кг!');return}
+var eq=new Array();document.querySelectorAll('.eq:checked').forEach(function(c){eq.push(c.value)});
+st.p={age:age,wgt:wgt,gen:document.getElementById('fGen').value,goal:document.getElementById('fGoal').value,phn:document.getElementById('fPhn').value,lvl:document.getElementById('fLvl').value,plc:document.getElementById('fPlc').value,eq:eq,inj:tInj.slice()};
+if(!st.w.length)st.w.push({d:new Date().toLocaleDateString('ru-RU',{day:'2-digit',month:'2-digit'}),w:st.p.wgt});
+sv();startApp();
+}
+function editProf(){
+if(st.p){
+document.getElementById('fGen').value=st.p.gen;document.getElementById('fGoal').value=st.p.goal;document.getElementById('fAge').value=st.p.age;
+document.getElementById('fWgt').value=st.p.wgt;document.getElementById('fPhn').value=st.p.phn||'';document.getElementById('fLvl').value=st.p.lvl;
+document.getElementById('fPlc').value=st.p.plc;togEq();
+document.querySelectorAll('.eq').forEach(function(c){c.checked=(st.p.eq||new Array()).indexOf(c.value)!==-1});
+tInj=(st.p.inj||new Array()).slice();rndInj();
+}
+document.getElementById('scrForm').classList.remove('hid');document.getElementById('scrApp').classList.add('hid');
+}
+function getSets(){
+var p=st.p,s=3;
+if(p.gen==='male'&&p.wgt>=85&&p.age<=38)s=4;
+if(p.goal==='bulk'&&p.lvl==='adv')s++;
+if(p.age>=45||p.lvl==='beg')s=Math.max(2,s-1);
+if((p.inj||new Array()).length)s=Math.min(s,3);
+return s;
+}
+function startApp(){
+if(!st.p)return;
+document.getElementById('scrForm').classList.add('hid');document.getElementById('scrApp').classList.remove('hid');
+var p=st.p;
+document.getElementById('pSum').textContent=(p.gen==='male'?'М':'Ж')+', '+p.age+'л, '+p.wgt+'кг • '+(p.plc==='gym'?'Зал':'Дома');
+var mb=document.getElementById('medWarn'),al=new Array();
+(p.inj||new Array()).forEach(function(id){var x=INJ.find(function(i){return i.id===id});if(x)al.push('• '+x.a)});
+if(al.length){mb.textContent='Учет здоровья: '+al.join(' | ');mb.classList.remove('hid')}else mb.classList.add('hid');
+rndDays();rndProg();initC();rndStat();rndW();rndCal();rndWat();rndCalendar();
+}
+function rndDays(){
+var ds=[{id:'legs',t:'День 1: Ноги'},{id:'back',t:'День 2: Спина/Шея'},{id:'arms',t:'День 3: Руки'}];
+if(st.p.gen==='female')ds.push({id:'glutes',t:'День 4: Ягодицы'});else if(st.day==='glutes')st.day='legs';
+var b=document.getElementById('dTabs');b.innerHTML='';
+ds.forEach(function(d){var btn=document.createElement('button');btn.type='button';btn.className='tab'+(st.day===d.id?' act':'');btn.textContent=d.t;btn.onclick=function(){st.day=d.id;sv();rndDays();rndProg()};b.appendChild(btn)});
+}
+function rndProg(){
+var p=st.p,blk=new Array();
+(p.inj||new Array()).forEach(function(id){var x=INJ.find(function(i){return i.id===id});if(x)blk=blk.concat(x.b)});
+var dw=document.getElementById('dWarn');
+if(st.day==='back'){dw.textContent='⚠️ Перед упражнениями на шею обязательна разминка 5-7 мин!';dw.classList.remove('hid')}else dw.classList.add('hid');
+var flt=EX.filter(function(e){
+if(e.d!==st.day)return false;
+if(p.plc==='home'&&e.p!=='all'&&(p.eq||new Array()).indexOf(e.p)===-1)return false;
+if(p.lvl==='beg'&&e.l==='h'&&p.age>38)return false;
+for(var i=0;i<e.t.length;i++)if(blk.indexOf(e.t[i])!==-1)return false;
+return true;
+}).slice(0,15);
+var sets=getSets();
+document.getElementById('dTitle').textContent='План ('+flt.length+' упр.) • '+sets+' подх.';
+var lst=document.getElementById('exList');lst.innerHTML='';
+if(!flt.length){lst.textContent='Нет упражнений (добавьте инвентарь в анкете).';return}
+var lc='';
+flt.forEach(function(e,i){
+if(e.c!==lc){var c=document.createElement('div');c.className='cat';c.textContent=e.c;lst.appendChild(c);lc=e.c}
+var k=st.day+'_'+i,dn=st.dn[k]||0,row=document.createElement('div');row.className='ex';
+var inf=document.createElement('div');
+var t1=document.createElement('div');t1.style.cssText='font-weight:bold;font-size:13px';t1.textContent=e.n;
+var t2=document.createElement('div');t2.style.cssText='font-size:11px;color:#aaa;margin-top:3px';t2.textContent=sets+' подх. × '+e.r+' | Готово: '+dn+'/'+sets;
+inf.appendChild(t1);inf.appendChild(t2);
+var bts=document.createElement('div');bts.style.cssText='display:flex;gap:4px;flex-shrink:0';
+var b1=document.createElement('button');b1.type='button';b1.className='sec sm';b1.textContent='👁';b1.onclick=function(){openM(e.n,e.an,e.tip)};
+var b2=document.createElement('button');b2.type='button';b2.className='sm';b2.textContent='+1';b2.onclick=function(){st.dn[k]=dn>=sets?0:dn+1;sv();rndProg()};
+bts.appendChild(b1);bts.appendChild(b2);row.appendChild(inf);row.appendChild(bts);lst.appendChild(row);
+});
+}
+function openM(t,an,tip){
+document.getElementById('mTit').textContent=t;document.getElementById('mTip').textContent=tip;
+var stg=document.getElementById('mStg');
+stg.innerHTML='<svg width="120" height="120" viewBox="0 0 120 120"></svg>';
+var svg=stg.firstChild,ns=svg.namespaceURI;
+var fl=document.createElementNS(ns,'line');fl.setAttribute('x1','15');fl.setAttribute('y1','110');fl.setAttribute('x2','105');fl.setAttribute('y2','110');fl.setAttribute('stroke','#555');fl.setAttribute('stroke-width','3');svg.appendChild(fl);
+var hd=document.createElementNS(ns,'circle');hd.setAttribute('cx','60');hd.setAttribute('cy','25');hd.setAttribute('r','10');hd.setAttribute('fill','#ff3b30');
+var bd=document.createElementNS(ns,'line');bd.setAttribute('x1','60');bd.setAttribute('y1','35');bd.setAttribute('x2','60');bd.setAttribute('y2','75');bd.setAttribute('stroke','#fff');bd.setAttribute('stroke-width','4');
+var lg=document.createElementNS(ns,'polyline');lg.setAttribute('points','48,110 60,75 72,110');lg.setAttribute('fill','none');lg.setAttribute('stroke','#fff');lg.setAttribute('stroke-width','4');
+var am=document.createElementNS(ns,'polyline');am.setAttribute('points','40,55 60,42 80,55');am.setAttribute('fill','none');am.setAttribute('stroke','#ff3b30');am.setAttribute('stroke-width','4');
+svg.appendChild(hd);svg.appendChild(bd);svg.appendChild(lg);svg.appendChild(am);
+var step=0;if(window.anT)clearInterval(window.anT);
+window.anT=setInterval(function(){
+step=1-step;
+if(an==='sq'){hd.setAttribute('cy',step?45:25);bd.setAttribute('y1',step?55:35);bd.setAttribute('y2',step?90:75);lg.setAttribute('points',step?'48,110 42,90 60,90 78,90 72,110':'48,110 60,75 72,110');am.setAttribute('points',step?'60,62 90,62':'40,55 60,42 80,55')}
+else if(an==='pu'){hd.setAttribute('cx','95');hd.setAttribute('cy',step?88:68);bd.setAttribute('x1','25');bd.setAttribute('y1','105');bd.setAttribute('x2','88');bd.setAttribute('y2',step?92:74);lg.setAttribute('points','25,105 25,105');am.setAttribute('points',step?'85,92 85,110':'85,74 85,110')}
+else{hd.setAttribute('cy',step?18:30);bd.setAttribute('y1',step?28:40);bd.setAttribute('y2',step?68:80);lg.setAttribute('points',step?'52,102 60,68 68,102':'52,114 60,80 68,114');am.setAttribute('points',step?'38,12 45,32 60,35 75,32 82,12':'38,12 48,42 60,48 72,42 82,12')}
+},750);
+document.getElementById('mdl').classList.remove('hid');
+}
+function initC(){var s=document.getElementById('cSel');s.innerHTML='';CRS.forEach(function(c){var o=document.createElement('option');o.value=c.id;o.textContent=c.t;if(c.id===st.cid)o.selected=true;s.appendChild(o)});rndC()}
+function selC(){st.cid=document.getElementById('cSel').value;sv();rndC()}
+function rstC(){st.cdn[st.cid]=new Array();sv();rndC()}
+function rndC(){
+var c=CRS.find(function(x){return x.id===st.cid})||CRS.shift();document.getElementById('cDesc').textContent=c.s;
+var dn=st.cdn[c.id]||new Array();document.getElementById('cStat').textContent=dn.length+'/'+c.d+' дн.';document.getElementById('cBar').style.width=Math.round(dn.length/c.d*100)+'%';
+var g=document.getElementById('cGrid');g.innerHTML='';
+for(var i=1;i<=c.d;i++)(function(d){var el=document.createElement('div');el.className='c-day'+(dn.indexOf(d)!==-1?' done':'');el.textContent='Д'+d;el.onclick=function(){var a=st.cdn[c.id]||new Array(),p=a.indexOf(d);if(p!==-1)a.splice(p,1);else a.push(d);st.cdn[c.id]=a;sv();rndC()};g.appendChild(el)})(i);
+}
+function rndStat(){
+var m=document.getElementById('mList');m.innerHTML='';MORN.forEach(function(t){var d=document.createElement('div');d.className='ex';d.textContent=t;m.appendChild(d)});
+var u=document.getElementById('uList');u.innerHTML='';WARM.forEach(function(t){var d=document.createElement('div');d.className='ex';d.textContent=t;u.appendChild(d)});
+}
+function goTab(id,b){['w','c','m','u','t','r'].forEach(function(k){document.getElementById('t-'+k).classList.add('hid')});document.getElementById('t-'+id).classList.remove('hid');b.parentElement.querySelectorAll('.tab').forEach(function(x){x.classList.remove('act')});b.classList.add('act')}
+var ti,tl=90;
+function stTmr(s){clearInterval(ti);tl=s;upT();ti=setInterval(function(){tl--;upT();if(tl<=0){clearInterval(ti);alert('Отдых окончен! 🔥')}},1000)}
+function spTmr(){clearInterval(ti)}
+function upT(){var m=Math.floor(tl/60)+'',s=(tl%60)+'';document.getElementById('tmr').textContent=(m.length<2?'0'+m:m)+':'+(s.length<2?'0'+s:s)}
+function addW(){var v=parseInt(document.getElementById('wIn').value,10);if(!v||v<14||v>156){alert('Вес от 14 до 156 кг');return}st.w.unshift({d:new Date().toLocaleDateString('ru-RU',{day:'2-digit',month:'2-digit'}),w:v});st.p.wgt=v;if(st.w.length>5)st.w.pop();document.getElementById('wIn').value='';sv();rndW()}
+function rndW(){var h=document.getElementById('wHist');h.innerHTML='';if(st.w.length){document.getElementById('wBdg').textContent=st.w.at(0).w+' кг';st.w.forEach(function(x){var d=document.createElement('div');d.style.cssText='font-size:12px;padding:5px;background:#262626;border-radius:5px;margin-top:4px';d.textContent=x.d+' — '+x.w+' кг';h.appendChild(d)})}}
+function addCal(){var v=+document.getElementById('clIn').value;if(!v)return;st.cal+=v;document.getElementById('clIn').value='';document.getElementById('fdIn').value='';sv();rndCal()}
+function rstCal(){st.cal=0;sv();rndCal()}
+function rndCal(){document.getElementById('calBdg').textContent=st.cal+' ккал'}
+function rstWat(){st.wat=0;sv();rndWat()}
+function rndWat(){var b=document.getElementById('watBox');b.innerHTML='';document.getElementById('watBdg').textContent=st.wat+'/8';for(var i=0;i<8;i++)(function(x){var g=document.createElement('div');g.className='glass'+(x<st.wat?' on':'');g.textContent=x<st.wat?'💧':'🥛';g.onclick=function(){st.wat=st.wat===x+1?x:x+1;sv();rndWat()};b.appendChild(g)})(i)}
+function rndCalendar(){
+var b=document.getElementById('calBox');b.innerHTML='';var n=new Date(),y=n.getFullYear(),m=n.getMonth(),td=n.getDate();
+document.getElementById('mBdg').textContent=['Янв','Фев','Мар','Апр','Май','Июн','Июл','Авг','Сен','Окт','Ноя','Дек'][m];
+var fd=new Date(y,m,1).getDay();fd=fd===0?6:fd-1;var dm=new Date(y,m+1,0).getDate();
+for(var e=0;e<fd;e++)b.appendChild(document.createElement('div'));
+for(var d=1;d<=dm;d++)(function(day){var k=y+'-'+(m+1)+'-'+day,c=document.createElement('div');c.className='cal-d'+(day===td?' td':'')+(st.tr.indexOf(k)!==-1?' tr':'');c.textContent=day;c.onclick=function(){var p=st.tr.indexOf(k);if(p!==-1)st.tr.splice(p,1);else st.tr.push(k);sv();rndCalendar()};b.appendChild(c)})(d);
+}
+function setRem(){var t=document.getElementById('rIn').value;if(!t)return;st.rem=t;sv();if('Notification'in window)Notification.requestPermission();document.getElementById('rSt').textContent='✅ Напоминание установлено на '+t}
+setInterval(function(){if(!st.rem)return;var n=new Date(),c=('0'+n.getHours()).slice(-2)+':'+('0'+n.getMinutes()).slice(-2);if(c===st.rem&&n.getSeconds()===0)alert('🔥 Время тренировки!')},1000);
+if(st.p)startApp();
+</script>
+</body>
+</html>
